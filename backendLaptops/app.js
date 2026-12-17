@@ -43,6 +43,12 @@ app.put("/laptops/:idParam", (req, res) => {
     res.send(req.body);
 });
 
+app.delete("/laptops/:id", (req, res) => {
+    const id = req.params.id;
+    console.log("Objeto eliminado con id: ", id);
+    res.status(200).send();
+});
+
 app.listen(PUERTO, () => {
     console.log("Servidor listo en el puerto: " + PUERTO);
 });
