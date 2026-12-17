@@ -1,54 +1,90 @@
 const express = require("express");
 const app = express();
-const PUERTO = 3000;
+const port = 3000;
 
-app.use(express.json());
+let laptops = [
+    { id: 1, marca: "HP", procesador: "Intel Core i5", memoria: "8 GB", disco: "512 GB SSD" },
+    { id: 2, marca: "Dell", procesador: "Intel Core i7", memoria: "16 GB", disco: "1 TB SSD" },
+    { id: 3, marca: "Lenovo", procesador: "AMD Ryzen 5", memoria: "8 GB", disco: "512 GB SSD" },
+    { id: 4, marca: "Asus", procesador: "Intel Core i9", memoria: "32 GB", disco: "1 TB SSD" },
+    { id: 5, marca: "Acer", procesador: "Intel Core i3", memoria: "8 GB", disco: "256 GB SSD" }
+];
+let siguienteId = 6;
 
-app.use("/laptops", (req, res, next) => {
-    console.log("Headers: ", req.headers);
-    console.log("Body: ", req.body);
-    console.log("Primero Ingresa a middleware");
+
+app.use('/laptops', (req, res, next) => {
+    console.log("Ingresa a funcion Middleware para validar tokens y permisos");
     next();
 });
 
-app.post("/laptops", (req, res) => {
-    console.log("Segundo Ingresa a metodo post");
-    console.log("Objeto recibido en el body: ", req.body);
-    req.body.id = 100;
+app.use(express.json());
+
+
+app.post('/laptops', (req, res) => {
+    console.log("Ingresa a creacion de objeto Laptop");
+    console.log("Body recibido: ", req.body);
+    if (!req.body?.marca) {
+        return res.status(400).send({ error: "Faltan datos requeridos" });
+    }
+    req.body.id = siguienteId++;
+    laptops.push(req.body);
     res.send(req.body);
 });
 
-app.get("/laptops/:id", (req, res) => {
-    console.log("Segundo Ingresa a metodo get por id");
+
+app.get('/laptops/:id', (req, res) => {
     const id = req.params.id;
-    const laptop = { id: Number(id), marca: "Lenovo", procesador: "Intel core i5", memoria: "16 GB", disco: "1 TB" };
-    res.send(laptop);
+    console.log("Consultar laptop por id");
+    const laptopEncontrada = laptops.find(laptop => laptop.id == id);
+    if (laptopEncontrada) {
+        console.log("laptop encontrada: ", laptopEncontrada);
+        res.send(laptopEncontrada);
+    } else {
+        return res.status(404).send({ error: "Laptop no encontrada" });
+    }
 });
 
-app.get("/laptops", (req, res) => {
-    console.log("Segundo Ingresa a metodo get");
-    const laptops = [
-        { id: 1, marca: "Lenovo", procesador: "Intel core i5", memoria: "16 GB", disco: "1 TB" },
-        { id: 2, marca: "HP", procesador: "Intel core i7", memoria: "8 GB", disco: "512 GB" },
-        { id: 3, marca: "Dell", procesador: "AMD Ryzen 5", memoria: "16 GB", disco: "256 GB" },
-        { id: 4, marca: "Asus", procesador: "AMD Ryzen 7", memoria: "32 GB", disco: "1 TB" },
-        { id: 5, marca: "Apple", procesador: "Apple M2", memoria: "8 GB", disco: "256 GB" },
-    ];
+
+app.get('/laptops', (req, res) => {
+    console.log("Consultar todas las laptops");
+    console.log("laptops encontradas: ", laptops);
     res.send(laptops);
 });
 
-app.put("/laptops/:idParam", (req, res) => {
-    const id = req.params.idParam;
-    console.log("Id recuperado de url: ", id);
-    res.send(req.body);
-});
 
-app.delete("/laptops/:id", (req, res) => {
+app.put('/laptops/:id', (req, res) => {
     const id = req.params.id;
-    console.log("Objeto eliminado con id: ", id);
-    res.status(200).send();
+    console.log("Actualizar laptop por id");
+    console.log("ID recibido por URL: ", id);
+    const laptopEncontrada = laptops.find(laptop => laptop.id == id);
+    if (!req.body?.marca) {
+        return res.status(400).send({ error: "Faltan datos requeridos" });
+    }
+    if (laptopEncontrada) {
+        laptopEncontrada.marca = req.body.marca;
+        laptopEncontrada.procesador = req.body.procesador;
+        laptopEncontrada.memoria = req.body.memoria;
+        laptopEncontrada.disco = req.body.disco;
+        res.send(req.body); // Retorna el mismo JSON recibido
+    } else {
+        return res.status(404).send({ error: "Laptop no encontrada" });
+    }
 });
 
-app.listen(PUERTO, () => {
-    console.log("Servidor listo en el puerto: " + PUERTO);
+
+app.delete('/laptops/:id', (req, res) => {
+    const id = req.params.id;
+    console.log("Eliminar laptop por id: ", id);
+    const laptopEncontrada = laptops.find(laptop => laptop.id == id);
+    if (laptopEncontrada) {
+        laptops = laptops.filter(laptop => laptop.id != id);
+        res.status(200).end();
+    } else {
+        return res.status(404).send({ error: "Laptop no encontrada" });
+    }
+});
+
+
+app.listen(port, () => {
+    console.log("Servidor escuchando en http://localhost:" + port);
 });

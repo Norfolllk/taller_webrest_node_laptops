@@ -1,0 +1,127 @@
+{
+  "info": {
+    "_postman_id": "da4a35aa-d745-4abf-8f77-f2131255b9db",
+    "name": "Taller BackEnd-Laptops",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54305261",
+    "_collection_link": "https://go.postman.co/collection/54305261-da4a35aa-d745-4abf-8f77-f2131255b9db?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Crear Laptop",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"marca\": \"Lenovo\",\r\n    \"procesador\": \"Intel core i5\",\r\n    \"memoria\": \"16 GB\",\r\n    \"disco\": \"1 TB\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/laptops",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "laptops"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener laptop por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/laptops/25",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "laptops",
+            "25"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener laptops todo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/laptops",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "laptops"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar laptops",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": 2,\r\n    \"marca\": \"Lenovo\",\r\n    \"procesador\": \"Intel core i5\",\r\n    \"memoria\": \"16 GB\",\r\n    \"disco\": \"1 TB\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/laptops/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "laptops",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar laptops",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/laptops/500",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "laptops",
+            "500"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
