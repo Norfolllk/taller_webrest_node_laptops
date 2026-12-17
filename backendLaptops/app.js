@@ -37,6 +37,12 @@ app.get("/laptops", (req, res) => {
     res.send(laptops);
 });
 
+app.put("/laptops/:idParam", (req, res) => {
+    const id = req.params.idParam;
+    console.log("Id recuperado de url: ", id);
+    res.send(req.body);
+});
+
 app.listen(PUERTO, () => {
     console.log("Servidor listo en el puerto: " + PUERTO);
 });
