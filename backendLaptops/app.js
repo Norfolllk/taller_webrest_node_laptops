@@ -18,6 +18,13 @@ app.post("/laptops", (req, res) => {
     res.send(req.body);
 });
 
+app.get("/laptops/:id", (req, res) => {
+    console.log("Segundo Ingresa a metodo get por id");
+    const id = req.params.id;
+    const laptop = { id: Number(id), marca: "Lenovo", procesador: "Intel core i5", memoria: "16 GB", disco: "1 TB" };
+    res.send(laptop);
+});
+
 app.listen(PUERTO, () => {
     console.log("Servidor listo en el puerto: " + PUERTO);
 });
